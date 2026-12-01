@@ -17,7 +17,10 @@ struct DemoStatus {
 }
 
 async fn health() -> Json<Health> {
-    Json(Health { status: "ok", service: "agenomics-live-api" })
+    Json(Health {
+        status: "ok",
+        service: "agenomics-live-api",
+    })
 }
 
 async fn demo_status() -> Json<DemoStatus> {
@@ -35,8 +38,13 @@ async fn main() {
         .route("/v1/demo/status", get(demo_status))
         .layer(TraceLayer::new_for_http());
 
-    let port = env::var("PORT").ok().and_then(|p| p.parse().ok()).unwrap_or(8080);
+    let port = env::var("PORT")
+        .ok()
+        .and_then(|p| p.parse().ok())
+        .unwrap_or(8080);
     let addr = SocketAddr::from(([0, 0, 0, 0], port));
-    let listener = tokio::net::TcpListener::bind(addr).await.expect("bind API listener");
+    let listener = tokio::net::TcpListener::bind(addr)
+        .await
+        .expect("bind API listener");
     axum::serve(listener, app).await.expect("serve API");
 }

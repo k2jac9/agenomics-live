@@ -36,5 +36,5 @@ jobs:
         with:
           components: rustfmt
       - run: cargo fmt --all -- --check
-      - run: cargo check --locked=false
+      - run: cargo check
       - run: cargo test
